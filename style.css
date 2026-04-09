@@ -1,0 +1,329 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  scroll-behavior: smooth;
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+header {
+  background: linear-gradient(135deg, #1b5e57);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 1000;
+}
+
+.logo {
+  margin-right: auto;
+  margin-left: 15px;
+  display: flex;
+  align-items: center;
+}
+
+.logo-img {
+  width: 80px;
+  height: 80px;
+}
+
+.logo-title {
+  margin-left: 10px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.logo-title:hover {
+  color: orange;
+  transform: scale(1.05);
+}
+
+.btn-cta {
+  margin-right: 15px;
+  border: none;
+  font-size: 16px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, orange, #ff7300);
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(255, 115, 0, 0.4);
+}
+
+nav {
+  display: block;
+}
+nav ul {
+  display: flex;
+  padding: 15px;
+  list-style: none;
+}
+
+nav li {
+  padding: 10px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: orange;
+  left: 0;
+  bottom: -3px;
+  transition: 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+nav a:hover {
+  color: orange;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 20px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.description {
+  font-size: 18px;
+  font-weight: 500;
+  color: #555;
+}
+
+.img-foto {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  border-radius: 20px;
+  transition: 0.4s ease;
+}
+
+.img-foto:hover {
+  transform: scale(1.05);
+}
+
+.parallax {
+  background-attachment: scroll;
+  background-position: center;
+  background-size: cover;
+}
+
+.tentang {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #0f3d3e, #1b5e57);
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.tentang p {
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+.tentang .title {
+  font-size: 18px;
+}
+
+.mt-10 {
+  margin-top: 20px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card-item {
+  flex: 1 1 300px;
+  max-width: 320px;
+  text-align: center;
+  background: linear-gradient(135deg, #3a3a3a, #1f1f1f);
+  color: white;
+  padding: 24px;
+  border-radius: 16px;
+  transition: 0.3s ease;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.card-item:hover {
+  transform: translateY(-8px);
+}
+
+.icon {
+  width: 65px;
+  height: 65px;
+  margin: 10px auto;
+  padding: 4px;
+  display: block;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.card-description {
+  color: #ccc;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  background: linear-gradient(135deg, #1b5e57);
+  color: white;
+}
+
+footer .title {
+  font-size: 14px;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.mobile-only {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 20px;
+  }
+
+  header {
+    justify-content: space-between;
+    padding: 10px 15px;
+    position: relative;
+    z-index: 1000;
+  }
+
+  .logo-img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .logo-title {
+    font-size: 16px;
+  }
+
+  .btn-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  nav {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 200px;
+    background: white;
+
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 999;
+  }
+
+  nav.active {
+    transform: translateX(0);
+  }
+
+  nav ul {
+    flex-direction: column;
+  }
+
+  nav a {
+    color: black;
+  }
+
+  .intro {
+    gap: 12px;
+  }
+
+  .mobile-only {
+    display: block;
+  }
+
+  .mobile-follow {
+    padding: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    color: black;
+    background: linear-gradient(135deg, orange, #ff7300);
+    border: none;
+  }
+
+  .container {
+    padding: 20px 12px;
+  }
+
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .parallax {
+    background-attachment: scroll;
+  }
+}
